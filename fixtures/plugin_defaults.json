@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-23T22:02:09.106228+00:00",
+  "generated_at": "2026-12-14T22:48:57.555194+00:00",
   "source": "cloudflare-workers-ai",
-  "default_model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+  "default_model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
   "model_policy": {
     "@cf/thinkingmachines/inkling-2-small": {
       "status": "available",
@@ -31,6 +31,13 @@
       "default": false,
       "primary_agent_eligible": false,
       "reason": "Safety classifier."
+    },
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214": {
+      "status": "recommended",
+      "rank": 10,
+      "default": true,
+      "primary_agent_eligible": true,
+      "reason": "Validated development default."
     },
     "@cf/zai-org/glm-5.3": {
       "status": "experimental",
@@ -67,79 +74,86 @@
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/cloudflare/clef-omni": {
+    "@cf/cloudflare/clef-2": {
       "status": "available",
       "rank": 170,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/qwen/qwen2.5-coder-32b-instruct": {
+    "@cf/cloudflare/clef-omni": {
       "status": "available",
       "rank": 180,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/aisingapore/gemma-sea-lion-v4-27b-it": {
+    "@cf/qwen/qwen2.5-coder-32b-instruct": {
       "status": "available",
       "rank": 190,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/google/gemma-4-26b-a4b-it": {
+    "@cf/aisingapore/gemma-sea-lion-v4-27b-it": {
       "status": "available",
       "rank": 200,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/mistralai/mistral-small-3.1-24b-instruct": {
+    "@cf/google/gemma-4-26b-a4b-it": {
       "status": "available",
       "rank": 210,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/meta/llama-3.2-11b-vision-instruct": {
+    "@cf/mistralai/mistral-small-3.1-24b-instruct": {
       "status": "available",
       "rank": 220,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/qwen/qwen3.8-27b": {
+    "@cf/meta/llama-3.2-11b-vision-instruct": {
       "status": "available",
       "rank": 230,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/deepseek-ai/deepseek-v4.1-flash-1017": {
-      "status": "recommended",
-      "rank": 10,
-      "default": true,
-      "primary_agent_eligible": true,
-      "reason": "Validated development default."
-    },
-    "@cf/openai/gpt-oss-20b": {
+    "@cf/qwen/qwen3.8-27b": {
       "status": "available",
       "rank": 240,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
-    "@cf/meta/llama-4-scout-17b-16e-instruct": {
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1017": {
       "status": "available",
       "rank": 250,
+      "default": false,
+      "primary_agent_eligible": true,
+      "reason": "Previous generation of the development default."
+    },
+    "@cf/openai/gpt-oss-20b": {
+      "status": "available",
+      "rank": 260,
+      "default": false,
+      "primary_agent_eligible": true,
+      "reason": "Available on Cloudflare Workers AI."
+    },
+    "@cf/meta/llama-4-scout-17b-16e-instruct": {
+      "status": "available",
+      "rank": 270,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
     },
     "@cf/cloudflare/clef-flash": {
       "status": "available",
-      "rank": 260,
+      "rank": 280,
       "default": false,
       "primary_agent_eligible": true,
       "reason": "Available on Cloudflare Workers AI."
@@ -244,6 +258,7 @@
     }
   },
   "primary_agent_models": [
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "@cf/deepseek-ai/deepseek-v4-flash-0731",
     "@cf/deepseek-ai/deepseek-v4-pro-0813",
@@ -257,7 +272,7 @@
     "@cf/thinkingmachines/inkling-2-small"
   ],
   "fallback_models": [
-    "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     "@cf/thinkingmachines/inkling-2-small",
     "@cf/openai/gpt-oss-120b",
     "@cf/cloudflare/clairic-flash",
@@ -265,6 +280,7 @@
     "@cf/zai-org/glm-4.7-flash",
     "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "@cf/cloudflare/clairic",
+    "@cf/cloudflare/clef-2",
     "@cf/cloudflare/clef-omni",
     "@cf/qwen/qwen2.5-coder-32b-instruct",
     "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
@@ -272,6 +288,7 @@
     "@cf/mistralai/mistral-small-3.1-24b-instruct",
     "@cf/meta/llama-3.2-11b-vision-instruct",
     "@cf/qwen/qwen3.8-27b",
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "@cf/openai/gpt-oss-20b",
     "@cf/meta/llama-4-scout-17b-16e-instruct",
     "@cf/cloudflare/clef-flash",

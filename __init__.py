@@ -81,7 +81,7 @@ ACCOUNT_ENV = "CLOUDFLARE_ACCOUNT_ID"
 # then pre-fills. 'hermes cloudflare setup' writes the account-derived URL
 # here - never the user.
 BASE_URL_ENV = "CLOUDFLARE_BASE_URL"
-DEFAULT_MODEL = "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+DEFAULT_MODEL = "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
 
 # Model policy + agent-model lists: GENERATED data from
 # fixtures/plugin_defaults.json, refreshed by scripts/regenerate-fixtures.py
@@ -106,7 +106,7 @@ def _load_generated_defaults() -> tuple[
     back to a minimal built-in set with a warning; import never raises.
     """
     minimal_policy: dict[str, dict[str, object]] = {
-        "@cf/deepseek-ai/deepseek-v4.1-flash-1017": {
+        "@cf/deepseek-ai/deepseek-v4.1-flash-1214": {
             "status": "recommended",
             "rank": 10,
             "default": True,
@@ -114,7 +114,7 @@ def _load_generated_defaults() -> tuple[
             "reason": "Validated development default.",
         },
     }
-    minimal: tuple[str, ...] = ("@cf/deepseek-ai/deepseek-v4.1-flash-1017",)
+    minimal: tuple[str, ...] = ("@cf/deepseek-ai/deepseek-v4.1-flash-1214",)
     try:
         path = Path(__file__).resolve().parent / "fixtures" / "plugin_defaults.json"
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -1011,7 +1011,7 @@ def _is_cloudflare_call(context: dict) -> bool:
     return _CLOUDFLARE_HOST_FRAGMENT in host
 
 
-def _cloudflare_llm_request_middleware(payload: dict, **context: Any) -> dict:
+def _cloudflare_llm_request_middleware(payload: dict | None = None, **context: Any) -> dict:
     """Rewrite the outgoing LLM request onto Cloudflare's OpenAI-compatible schema.
 
     Runs inside Hermes' ``llm_request`` middleware chain (the ``{"request":
@@ -1025,6 +1025,12 @@ def _cloudflare_llm_request_middleware(payload: dict, **context: Any) -> dict:
     Only returns a replacement when something actually changed and only for
     Cloudflare calls; every other request passes through untouched.
     """
+    if payload is None:
+        # The core chain (hermes_cli.middleware.apply_llm_request_middleware)
+        # passes the request itself as ``request=``; this middleware was written
+        # against the older ``payload`` envelope, so rebuild one.
+        inner = context.get("request")
+        payload = {"request": inner} if isinstance(inner, dict) else {}
     if not _is_cloudflare_call(context):
         return {}
     request = payload.get("request")
